@@ -40,3 +40,18 @@ def test_rabbit_first_word_length():
     assert result[0] == "rabbit"
     result = len(result)
     assert result == 6
+
+
+def test_rabbit_post():
+    response = client.post("/generate", json={"word": "rabbit", "num": 5})
+    assert response.status_code == 200
+    data = response.json()
+    words = data["result"].split()
+    assert words[0] == "rabbit"
+    result = len(words)
+    assert result == 6
+
+
+def test_gutenberg_post():
+    response = client.post("/generate", json={"word": "gutenberg"})
+    assert response.status_code == 404

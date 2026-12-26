@@ -25,11 +25,30 @@ http://127.0.0.1:8000/generate?word=alice&num=10
 ```
 ## Endpoint
 
-- `/generate`: Is an endpoint that takes the user's request for generating a sentence , and returning a response as JSON format containing the sentence.
+Both take the same values:
 
-- `word`: is a word chosen by the user as a first word of the sentence to be generated.
+- `word`: what the first word is. Required.
 
-- `num`: how many words to genereate. From 5 to 20 , default 10, and it counts the new words , so num = 10 returns 11 with the start word.
+- `num`: how many. From 5 to 20, default 10.num=10 returns 11 words.
+
+### GET /generate
+
+Send the values in the address:
+
+```
+http://127.0.0.1:8000/generate?word=alice&num=10
+
+```
+### POST /generate
+
+Send the values as JSON in the body.Use it when you have long or sensitive text that shouldn't be in an address:
+
+```json
+{"word":"alice","num":7}
+
+```
+
+### Status codes
 
 - `Status_code 404`: is when the route doesn't exist or a user choose a word that isn't in the story.  
 
@@ -45,6 +64,10 @@ http://127.0.0.1:8000/generate?word=alice&num=10
 - `alice_wonder_land.txt` The story's text file.
 
 - `requirements.txt` Lists the required tools that needs to be matched in order for the project to run on a different machine.
+
+- `test_main.py` testing the APIs.
+ 
+- `test_project.py` tesing the project file.
 
 ## Functions
 

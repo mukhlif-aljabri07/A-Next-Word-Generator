@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException, Query
-from project import clean, count, probabilities, generate
+from project import clean, count, generate
 from typing import Annotated
+from pydantic import BaseModel, Field
 
 app = FastAPI()
 
@@ -28,24 +29,23 @@ c = clean(story)
 cn = count(c)
 
 
-@app.get("/")
-def welcome():
-    return "Welcome."
-
-
-@app.get("/about")
-def about():
-    return "My name is Mukhlif Aljaberi, and i am building A next-word generator application."
-
-
-@app.get("/repeat")
-def repeat(word, times: int = 2):
-    return {"result": word * times}
-
-
 @app.get("/generate")
 def generate_text(word: str, num: Annotated[int, Query(ge=5, le=20)] = 10):
     try:
         return {"result": generate(cn, word.lower(), num)}
     except ValueError:
-        raise HTTPException(status_code=404, detail="word not fount")
+        raise HTTPException(status_code=404, detail="word not found")
+
+
+class Generate(BaseModel):
+    word: str
+    num: int = Field(default=10, ge=5, le=20)
+
+
+@app.post("/generate")
+def generate_text_post(gen: Generate):
+    word = gen.word.lower()
+    try:
+        return {"result": generate(cn, word, gen.num)}
+    except ValueError:
+        raise HTTPException(status_code=404, detail="word not found")
