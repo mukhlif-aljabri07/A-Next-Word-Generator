@@ -29,12 +29,19 @@ c = clean(story)
 cn = count(c)
 
 
+def generate_helper(word, num):
+    word = word.lower()
+    try:
+        result = {"result": generate(cn, word, num)}
+        # save here
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Word not found.")
+    return result
+
+
 @app.get("/generate")
 def generate_text(word: str, num: Annotated[int, Query(ge=5, le=20)] = 10):
-    try:
-        return {"result": generate(cn, word.lower(), num)}
-    except ValueError:
-        raise HTTPException(status_code=404, detail="word not found")
+    return generate_helper(word, num)
 
 
 class Generate(BaseModel):
@@ -44,8 +51,4 @@ class Generate(BaseModel):
 
 @app.post("/generate")
 def generate_text_post(gen: Generate):
-    word = gen.word.lower()
-    try:
-        return {"result": generate(cn, word, gen.num)}
-    except ValueError:
-        raise HTTPException(status_code=404, detail="word not found")
+    return generate_helper(gen.word, gen.num)
