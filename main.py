@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException, Query
 from project import clean, count, generate
 from typing import Annotated
 from pydantic import BaseModel, Field
-from database import create_table, save_requests
+from database import create_table, save_requests, most_popular
 
 app = FastAPI()
 
@@ -55,3 +55,11 @@ class Generate(BaseModel):
 @app.post("/generate")
 def generate_text_post(gen: Generate):
     return generate_helper(gen.word, gen.num)
+
+
+@app.get("/popular")
+def popular():
+    row = most_popular()
+    if row is None:
+        return {"word": None, "count": 0}
+    return {"word": row[0], "count": row[1]}
