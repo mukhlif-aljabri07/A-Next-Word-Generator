@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException, Query
 from project import clean, count, generate
 from typing import Annotated
 from pydantic import BaseModel, Field
+from database import create_table, save_requests
 
 app = FastAPI()
 
@@ -27,15 +28,17 @@ def get_story(text):
 story = get_story(text)
 c = clean(story)
 cn = count(c)
+create_table()
 
 
 def generate_helper(word, num):
     word = word.lower()
     try:
         result = {"result": generate(cn, word, num)}
-        # save here
+
     except ValueError:
         raise HTTPException(status_code=404, detail="Word not found.")
+    save_requests(word, num)
     return result
 
 
