@@ -23,13 +23,13 @@ http://127.0.0.1:8000/generate?word=alice&num=10
 {"result":"alice doubtfully as i almost anything would be no room again"}
 
 ```
-## Endpoint
+## Endpoints
 
-Both take the same values:
+Both /generate versions take the same values:
 
 - `word`: what the first word is. Required.
 
-- `num`: how many. From 5 to 20, default 10.num=10 returns 11 words.
+- `num`: how many. From 5 to 20, default 10. num=10 returns 11 words.
 
 ### GET /generate
 
@@ -41,11 +41,24 @@ http://127.0.0.1:8000/generate?word=alice&num=10
 ```
 ### POST /generate
 
-Send the values as JSON in the body.Use it when you have long or sensitive text that shouldn't be in an address:
+Send the values as JSON in the body. Use it when you have long or sensitive text that shouldn't be in an address:
 
 ```json
 {"word":"alice","num":7}
 
+```
+
+### GET /popular
+
+It returns a JSON object , its keys are `word` which is the most popular requested word ,`count` which indicates how many times this word was requested.
+
+```json
+{"word":"alice","count":4}
+```
+If there were no requests
+
+```json
+{"word":null,"count":0}
 ```
 
 ### Status codes
@@ -67,7 +80,9 @@ Send the values as JSON in the body.Use it when you have long or sensitive text 
 
 - `test_main.py` testing the APIs.
  
-- `test_project.py` tesing the project file.
+- `test_project.py` testing the project file.
+
+- `database.py` Creates the table and insert to it requests and execute queries.
 
 ## Functions
 
@@ -88,6 +103,8 @@ The functions are separate because each function does one job, only `pick` is ra
 
 I also changed my mind on whether the user should specify the number of words or whether it should be hard-coded in the program. I decided that, for flexibility, the user should specify it.
 
+The tests use separate database , because the tests own requests should not be involved with the users requests.
+
 ## Limits and next steps
 
 The model only looks at one previous word, so nearby words fit but the whole sentence wanders.
@@ -96,4 +113,4 @@ The next steps could be , letting the program look at more than one previous wor
 
 ## AI help
 
-Claude helped me by explaining some terms, and sometimes found my bugs and suggested some lines. Claude also suggested the project idea and gave feedback on the design, including how to split the functions. It also corrected the spelling and grammar of this README.Claude helped me understanding what an API is ,what request and response are , what Status_codes are and what the difference between them , and how to work with Git and its commands.
+Claude helped me by explaining some terms, and sometimes found my bugs and suggested some lines. Claude also suggested the project idea and gave feedback on the design, including how to split the functions. It also corrected the spelling and grammar of this README. Claude helped me understanding what an API is ,what request and response are , what Status_codes are and what the difference between them , and how to work with Git and its commands, and explained how fixtures work.
