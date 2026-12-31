@@ -13,6 +13,17 @@ The project.py can also be run from the terminal which takes a filename, a start
 pip install -r requirements.txt
 fastapi dev main.py
 ```
+### Open this address.
+
+```
+http://127.0.0.1:8000/generate?word=alice&num=10
+```
+### JSON response.
+```
+{"result":"alice doubtfully as i almost anything would be no room again"}
+
+```
+
 ### Run with Docker
 
 the build command
@@ -39,16 +50,7 @@ http://127.0.0.1:8000/docs
 
  `data-volume` volume keeps the saved requests, so they're still there after the container is removed.
 
-### Open this address.
 
-```
-http://127.0.0.1:8000/generate?word=alice&num=10
-```
-### JSON response.
-```
-{"result":"alice doubtfully as i almost anything would be no room again"}
-
-```
 ## Endpoints
 
 Both /generate versions take the same values:
