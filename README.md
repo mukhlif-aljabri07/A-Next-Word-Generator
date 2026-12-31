@@ -13,6 +13,32 @@ The project.py can also be run from the terminal which takes a filename, a start
 pip install -r requirements.txt
 fastapi dev main.py
 ```
+### Run with Docker
+
+the build command
+
+```
+docker build -t next-word .
+```
+the run command
+
+```
+docker run --rm -v data-volume:/Python-API/data -p 8000:8000 next-word
+```
+
+then open in your browser:
+
+```
+http://127.0.0.1:8000/generate?word=alice&num=10
+```
+if you would like to try every endpoint:
+
+```
+http://127.0.0.1:8000/docs
+```
+
+ `data-volume` volume keeps the saved requests, so they're still there after the container is removed.
+
 ### Open this address.
 
 ```

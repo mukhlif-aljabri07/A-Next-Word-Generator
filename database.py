@@ -1,6 +1,9 @@
 import sqlite3
+import os
 
-DB_PATH = "requests.db"
+os.makedirs("data", exist_ok=True)
+
+DB_PATH = "data/requests.db"
 
 
 def create_table():
