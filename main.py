@@ -3,7 +3,10 @@ from project import clean, count, generate
 from typing import Annotated
 from pydantic import BaseModel, Field
 from database import create_table, save_requests, most_popular
+import logging
+import psycopg
 
+logger = logging.getLogger(__name__)
 app = FastAPI()
 
 with open("alice_wonder_land.txt", encoding="utf-8") as file:
@@ -38,7 +41,10 @@ def generate_helper(word, num):
 
     except ValueError:
         raise HTTPException(status_code=404, detail="Word not found.")
-    save_requests(word, num)
+    try:
+        save_requests(word, num)
+    except psycopg.Error:
+        logger.exception("Could not save the request")
     return result
 
 
