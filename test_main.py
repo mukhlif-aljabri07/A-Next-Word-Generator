@@ -3,12 +3,20 @@ from main import app
 from database import create_table
 import database
 import pytest
+import psycopg
+import os
+
+TEST_URL = os.environ["TEST_NEXT_WORD"]
 
 
 @pytest.fixture(autouse=True)
-def use_test_db(monkeypatch, tmp_path):
-    monkeypatch.setattr(database, "DB_PATH", tmp_path / "test.db")
-    create_table()
+def use_test_db(monkeypatch):
+    monkeypatch.setattr(database, "DATABASE_URL", TEST_URL)
+    database.create_table()
+    con = psycopg.connect(TEST_URL)
+    con.execute("DELETE FROM requests")
+    con.commit()
+    con.close()
 
 
 client = TestClient(app)

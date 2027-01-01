@@ -1,2 +1,3 @@
 fastapi[standard]==0.162.5
 pytest
+psycopg-3.3.11
