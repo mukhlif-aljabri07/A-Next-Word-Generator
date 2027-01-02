@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: mukhlif
+      POSTGRES_PASSWORD: ${nextword_password}
+      POSTGRES_DB: nextword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+volumes:
+  pg-data:
